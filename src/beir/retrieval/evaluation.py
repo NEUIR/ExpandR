@@ -1,9 +1,15 @@
-import pytrec_eval
+try:
+    import pytrec_eval
+except ImportError:
+    pytrec_eval = None
 import logging
 from typing import Type, List, Dict, Union, Tuple
 from .search.dense import DenseRetrievalExactSearch as DRES
 from .search.dense import DenseRetrievalFaissSearch as DRFS
-from .search.lexical import BM25Search as BM25
+try:
+    from .search.lexical import BM25Search as BM25
+except ImportError:
+    BM25 = object
 from .search.sparse import SparseSearch as SS
 from .custom_metrics import mrr, recall_cap, hole, top_k_accuracy
 
@@ -61,6 +67,11 @@ class EvaluateRetrieval:
         ndcg_string = "ndcg_cut." + ",".join([str(k) for k in k_values])
         recall_string = "recall." + ",".join([str(k) for k in k_values])
         precision_string = "P." + ",".join([str(k) for k in k_values])
+        if pytrec_eval is None:
+            raise ImportError(
+                "pytrec_eval is required for EvaluateRetrieval.evaluate(). "
+                "Install it via `pip install pytrec-eval` or `requirements-retriever.txt`."
+            )
         evaluator = pytrec_eval.RelevanceEvaluator(qrels, {map_string, ndcg_string, recall_string, precision_string})
         scores = evaluator.evaluate(results)
         

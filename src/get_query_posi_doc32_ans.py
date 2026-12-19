@@ -1,7 +1,11 @@
+import os
 import jsonlines
 import argparse
 
 def get_query_posi_doc_ans(args):
+    out_dir = os.path.dirname(os.path.abspath(args.outfile))
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     with jsonlines.open(args.query_path, 'r') as reader1, \
         jsonlines.open(args.doc_path, 'r') as reader2, \
         jsonlines.open(args.answer_path, 'r') as reader3, \

@@ -1,188 +1,45 @@
-# # inference
-# CUDA_VISIBLE_DEVICES=1 python ExpandR/src/generator/vllm_inference_eval.py \
-#     --model_name_or_path # the path to dpo-llama \
-#     --queries_file_name queries_q2d.jsonl \
-#     --beir_dir ExpandR/data/beir \
-#     --task_type q2d
+#!/usr/bin/env bash
+set -euo pipefail
 
-export PYTHONPATH=ExpandR/src
-# eval
-BEIR_DIR=ExpandR/data/beir
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="$REPO_ROOT/src:${PYTHONPATH:-}"
 
-EMBEDDINGS_FILE_DIR=ExpandR/data/corpus_embeddings
+CUDA_VISIBLE_DEVICES="${CUDA_VISIBLE_DEVICES:-0}"
+BEIR_DIR="${BEIR_DIR:-$REPO_ROOT/data/beir}"
+EMBEDDINGS_FILE_DIR="${EMBEDDINGS_FILE_DIR:-$REPO_ROOT/data/corpus_embeddings}"
+MODEL_PATH="${MODEL_PATH:-chengpingan/ExpandR_Retriever}"
+OUTPUT_DIR_BASE="${OUTPUT_DIR_BASE:-$REPO_ROOT/outputs/beir_eval}"
+QUERY_FILE_NAME="${QUERY_FILE_NAME:-queries_q2d.jsonl}"
+CAQD_PATH_DIR="${CAQD_PATH_DIR:-$BEIR_DIR/cqadupstack}"
 
-MODEL_PATH='' # The path of the trained anchordr model
+# Override DATASETS to evaluate a subset, e.g. DATASETS="quora scifact"
+DATASETS="${DATASETS:-msmarco trec-covid nfcorpus nq hotpotqa fiqa arguana webis-touche2020 cqadupstack quora dbpedia-entity scidocs fever climate-fever scifact}"
 
-OUTPUT_DIR_BASE='' # the path to save eval results
+mkdir -p "$EMBEDDINGS_FILE_DIR" "$OUTPUT_DIR_BASE"
 
-cur_query_file_name='queries_q2d.jsonl'
+default_batch_size() {
+    case "$1" in
+        msmarco|fever|climate-fever) echo 256 ;;
+        nq|hotpotqa|quora) echo 512 ;;
+        *) echo 1024 ;;
+    esac
+}
 
-caqd_path_dir='ExpandR/data/beir/cqadupstack'
+for dataset in $DATASETS; do
+    batch_size="${PER_GPU_BATCH_SIZE:-$(default_batch_size "$dataset")}"
+    extra_args=()
+    if [[ "$dataset" == "cqadupstack" ]]; then
+        extra_args=(--caqd_path "$CAQD_PATH_DIR")
+    fi
 
-# msmarco
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/msmarco_embeddings.npy \
-    --dataset msmarco \
-    --output_dir $OUTPUT_DIR_BASE/msmarco \
-    --per_gpu_batch_size 256 \
-    --query_file_name $cur_query_file_name 
-
-
-# trec-covid
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/trec-covid_embeddings.npy \
-    --dataset trec-covid \
-    --output_dir $OUTPUT_DIR_BASE/trec-covid \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-# nfcorpus
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/nfcorpus_embeddings.npy \
-    --dataset nfcorpus \
-    --output_dir $OUTPUT_DIR_BASE/nfcorpus \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-# nq
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/nq_embeddings.npy \
-    --dataset nq \
-    --output_dir $OUTPUT_DIR_BASE/nq \
-    --per_gpu_batch_size 512 \
-    --query_file_name $cur_query_file_name
-
-
-# hotpotqa
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/hotpotqa_embeddings.npy \
-    --dataset hotpotqa \
-    --output_dir $OUTPUT_DIR_BASE/hotpotqa \
-    --per_gpu_batch_size 512 \
-    --query_file_name $cur_query_file_name
-
-
-# fiqa
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/fiqa_embeddings.npy \
-    --dataset fiqa \
-    --output_dir $OUTPUT_DIR_BASE/fiqa \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-# arguana
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/arguana_embeddings.npy \
-    --dataset arguana \
-    --output_dir $OUTPUT_DIR_BASE/arguana \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-# webis-touche2020
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/webis-touche2020_embeddings.npy \
-    --dataset webis-touche2020 \
-    --output_dir $OUTPUT_DIR_BASE/webis-touche2020 \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-# cqadupstack
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/cqadupstack_embeddings.npy \
-    --dataset cqadupstack \
-    --caqd_path $caqd_path_dir \
-    --output_dir $OUTPUT_DIR_BASE/cqadupstack \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-# quora
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/quora_embeddings.npy \
-    --dataset quora \
-    --output_dir $OUTPUT_DIR_BASE/quora \
-    --per_gpu_batch_size 512 \
-    --query_file_name $cur_query_file_name
-
-
-# dbpedia-entity
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/dbpedia-entity_embeddings.npy \
-    --dataset dbpedia-entity \
-    --output_dir $OUTPUT_DIR_BASE/dbpeida \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-# scidocs
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/scidocs_embeddings.npy \
-    --dataset scidocs \
-    --output_dir $OUTPUT_DIR_BASE/scidocs \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-# fever
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/fever_embeddings.npy \
-    --dataset fever \
-    --output_dir $OUTPUT_DIR_BASE/fever \
-    --per_gpu_batch_size 256 \
-    --query_file_name $cur_query_file_name
-
-
-# climate-fever
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/climate-fever_embeddings.npy \
-    --dataset climate-fever \
-    --output_dir $OUTPUT_DIR_BASE/climate-fever \
-    --per_gpu_batch_size 256 \
-    --query_file_name $cur_query_file_name
-
-
-# scifact
-python ExpandR/src/evaluate/eval_beir.py \
-    --beir_dir $BEIR_DIR \
-    --model_name_or_path $MODEL_PATH \
-    --embeddings_file $EMBEDDINGS_FILE_DIR/scifact_embeddings.npy \
-    --dataset scifact \
-    --output_dir $OUTPUT_DIR_BASE/scifact \
-    --per_gpu_batch_size 1024 \
-    --query_file_name $cur_query_file_name
-
-
-
-
+    echo "=== Evaluating $dataset (query_file=$QUERY_FILE_NAME, batch_size=$batch_size) ==="
+    CUDA_VISIBLE_DEVICES="$CUDA_VISIBLE_DEVICES" python "$REPO_ROOT/src/evaluate/eval_beir.py" \
+        --beir_dir "$BEIR_DIR" \
+        --model_name_or_path "$MODEL_PATH" \
+        --embeddings_file "$EMBEDDINGS_FILE_DIR/${dataset}_embeddings.npy" \
+        --dataset "$dataset" \
+        --output_dir "$OUTPUT_DIR_BASE/$dataset" \
+        --per_gpu_batch_size "$batch_size" \
+        --query_file_name "$QUERY_FILE_NAME" \
+        "${extra_args[@]}"
+done

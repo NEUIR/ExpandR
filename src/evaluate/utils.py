@@ -1,5 +1,6 @@
 # Copyright (c) Facebook, Inc. and its affiliates. All Rights Reserved
 
+import math
 import os
 import sys
 import logging
@@ -8,10 +9,16 @@ import errno
 from typing import Union, Tuple, List, Dict
 from collections import defaultdict
 
-import dist_utils
+try:
+    from evaluate import dist_utils
+except ImportError:
+    import dist_utils
 
 from transformers import AutoConfig, AutoTokenizer, HfArgumentParser, set_seed
-from transformers.models.t5 import FairseqT5Tokenizer
+try:
+    from transformers.models.t5 import FairseqT5Tokenizer
+except ImportError:
+    FairseqT5Tokenizer = None
 
 
 Number = Union[float, int]
@@ -28,6 +35,12 @@ def load_stuff(model_args, use_fast=False):
         cache_dir=model_args.cache_dir,
     )
     if model_args.use_converted:
+        if FairseqT5Tokenizer is None:
+            raise ImportError(
+                "FairseqT5Tokenizer is unavailable in the installed transformers package. "
+                "For AnchorDR (use_converted=True), install the vendored transformers in "
+                "the retriever environment: `pip install -e src/transformers --no-deps`."
+            )
         tokenizer = FairseqT5Tokenizer.from_pretrained(
             model_args.tokenizer_name if model_args.tokenizer_name else model_args.model_name_or_path,
             cache_dir=model_args.cache_dir,

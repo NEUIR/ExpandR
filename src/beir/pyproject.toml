@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "beir"
+version = "1.0.1"
+description = "Customized BEIR retrieval evaluation package bundled with ExpandR"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "tqdm",
+    "torch",
+    "jsonlines",
+    "requests",
+]
+
+[tool.setuptools]
+packages = [
+    "beir",
+    "beir.datasets",
+    "beir.generation",
+    "beir.generation.models",
+    "beir.losses",
+    "beir.reranking",
+    "beir.reranking.models",
+    "beir.retrieval",
+    "beir.retrieval.models",
+    "beir.retrieval.search",
+    "beir.retrieval.search.dense",
+    "beir.retrieval.search.lexical",
+    "beir.retrieval.search.sparse",
+]
+
+[tool.setuptools.package-dir]
+beir = "."

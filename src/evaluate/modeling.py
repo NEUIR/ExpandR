@@ -14,8 +14,18 @@ from transformers.modeling_outputs import ModelOutput
 
 from typing import Optional, Dict
 
-from evaluate_anchor.arguments import ModelArguments, DataArguments, \
-    RetrieverTrainingArguments as TrainingArguments
+try:
+    from evaluate.arguments import (
+        ModelArguments,
+        DataArguments,
+        RetrieverTrainingArguments as TrainingArguments,
+    )
+except ImportError:
+    from arguments import (
+        ModelArguments,
+        DataArguments,
+        RetrieverTrainingArguments as TrainingArguments,
+    )
 import logging
 
 logger = logging.getLogger(__name__)
@@ -357,9 +367,6 @@ class DenseModelForInference(DenseModel):
                 logger.info(f'try loading tied weight')
                 logger.info(f'loading model weight from {model_name_or_path}')
                 lm_q = AutoModel.from_pretrained(model_name_or_path, **hf_kwargs)
-                # print(lm_q)
-                #你推理不是正常的吗，你在跑下推理代码，再这个地方看看模型的type
-                # ok？
                 lm_p = lm_q
         else:
             logger.info(f'try loading tied weight')
@@ -411,6 +418,7 @@ class BiEncoderModel(nn.Module):
         # self.model = AutoModel.from_pretrained(model_name)
         self.lm_p = AutoModel.from_pretrained(model_name)
         self.lm_q = self.lm_p
+        self.pooler = None
         self.model_args = model_args
         self.cross_entropy = nn.CrossEntropyLoss(reduction='mean')
 
@@ -433,8 +441,7 @@ class BiEncoderModel(nn.Module):
             # else:
             self.process_rank = dist.get_rank()
             self.world_size = dist.get_world_size()
-        import pdb
-        pdb.set_trace()
+
     def gradient_checkpointing_enable(self, **kwargs):
         # self.model.gradient_checkpointing_enable(**kwargs)
         self.lm_p.gradient_checkpointing_enable(**kwargs)

@@ -14,8 +14,25 @@ from transformers.modeling_outputs import ModelOutput
 
 from typing import Optional, Dict
 
-from .arguments import ModelArguments, DataArguments, \
-    RetrieverTrainingArguments as TrainingArguments
+try:
+    from .arguments import (
+        ModelArguments,
+        DataArguments,
+        RetrieverTrainingArguments as TrainingArguments,
+    )
+except ImportError:
+    try:
+        from supervised.arguments import (
+            ModelArguments,
+            DataArguments,
+            RetrieverTrainingArguments as TrainingArguments,
+        )
+    except ImportError:
+        from arguments import (
+            ModelArguments,
+            DataArguments,
+            RetrieverTrainingArguments as TrainingArguments,
+        )
 import logging
 
 logger = logging.getLogger(__name__)
@@ -284,19 +301,16 @@ class DenseModel(nn.Module):
 
     def save(self, output_dir: str):
         if self.model_args.untie_encoder:
-            print(1)
-            os.makedirs(os.path.join(output_dir, 'query_model'))
-            os.makedirs(os.path.join(output_dir, 'passage_model'))
+            os.makedirs(os.path.join(output_dir, 'query_model'), exist_ok=True)
+            os.makedirs(os.path.join(output_dir, 'passage_model'), exist_ok=True)
             self.lm_q.save_pretrained(os.path.join(output_dir, 'query_model'))
             self.lm_p.save_pretrained(os.path.join(output_dir, 'passage_model'))
         else:
-            print(2)
+            os.makedirs(output_dir, exist_ok=True)
             self.lm_q.save_pretrained(output_dir)
 
         if self.model_args.add_pooler:
             self.pooler.save_pooler(output_dir)
-        # import pdb
-        # pdb.set_trace()
     def dist_gather_tensor(self, t: Optional[torch.Tensor]):
         if t is None:
             return None

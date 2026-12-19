@@ -1,17 +1,24 @@
 
 import argparse
+import json
 import logging
 import os
 
-import slurm
-import beir_utils
-import utils
-import dist_utils
-from utils import load_stuff
+import torch
 
-
-from evaluate.modeling import DenseModelForInference
-from evaluate.arguments import ModelArguments
+if __package__:
+    from evaluate import slurm, beir_utils, utils, dist_utils
+    from evaluate.utils import load_stuff
+    from evaluate.modeling import DenseModelForInference
+    from evaluate.arguments import ModelArguments
+else:
+    import slurm
+    import beir_utils
+    import utils
+    import dist_utils
+    from utils import load_stuff
+    from evaluate.modeling import DenseModelForInference
+    from evaluate.arguments import ModelArguments
 
 
 logger = logging.getLogger(__name__)
@@ -48,7 +55,8 @@ def main(args):
     )
     
     
-    model = model.cuda()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = model.to(device)
     model.eval()
     query_encoder = model
     doc_encoder = model   
@@ -83,6 +91,26 @@ def main(args):
         for key, value in metrics.items():
             logger.info(f"{args.dataset} : {key}: {value:.1f}")
 
+        metrics_json_path = (
+            args.save_metrics_json
+            if args.save_metrics_json is not None
+            else os.path.join(args.output_dir, "metrics.json")
+        )
+        if metrics_json_path:
+            metrics_dir = os.path.dirname(os.path.abspath(metrics_json_path))
+            if metrics_dir:
+                os.makedirs(metrics_dir, exist_ok=True)
+            payload = {
+                "dataset": args.dataset,
+                "model_name_or_path": args.model_name_or_path,
+                "query_file_name": args.query_file_name,
+                "score_function": args.score_function,
+                "metrics": {key: float(value) for key, value in metrics.items()},
+            }
+            with open(metrics_json_path, "w", encoding="utf-8") as fout:
+                json.dump(payload, fout, indent=2, sort_keys=True)
+            logger.info(f"Saved structured metrics to {metrics_json_path}")
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(formatter_class=argparse.ArgumentDefaultsHelpFormatter)
@@ -113,6 +141,12 @@ if __name__ == "__main__":
     parser.add_argument("--local_rank", type=int, default=-1, help="For distributed training: local_rank")
     parser.add_argument("--main_port", type=int, default=-1, help="Main port (for multi-node SLURM jobs)")
     parser.add_argument("--query_file_name", type=str, default='queries.jsonl', help="query file name")
+    parser.add_argument(
+        "--save_metrics_json",
+        type=str,
+        default=None,
+        help="Optional path to save structured metrics JSON (defaults to <output_dir>/metrics.json; pass '' to disable)",
+    )
 
     args, _ = parser.parse_known_args()
     main(args)

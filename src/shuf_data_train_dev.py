@@ -1,4 +1,5 @@
 import json
+import os
 import random
 import argparse
 
@@ -11,6 +12,9 @@ def load_jsonl(file_path):
     return data
 
 def save_jsonl(data, output_path):
+    out_dir = os.path.dirname(os.path.abspath(output_path))
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     with open(output_path, 'w', encoding='utf-8') as f:
         for item in data:
             f.write(json.dumps(item, ensure_ascii=False) + '\n')  

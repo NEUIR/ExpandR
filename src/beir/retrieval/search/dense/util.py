@@ -29,8 +29,9 @@ def dot_score(a: torch.Tensor, b: torch.Tensor):
     :return: Matrix with res[i][j]  = dot_prod(a[i], b[j])
     """
     
-    a = torch.tensor(a, dtype=torch.float32).cuda()
-    b = torch.tensor(b, dtype=torch.float32).cuda()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    a = torch.as_tensor(a, dtype=torch.float32, device=device)
+    b = torch.as_tensor(b, dtype=torch.float32, device=device)
 
     # print(type(a))
     # print(type(b))

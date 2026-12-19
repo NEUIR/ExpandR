@@ -4,11 +4,20 @@ import random
 from dataclasses import dataclass
 from typing import List, Tuple
 
-import datasets
+try:
+    import datasets
+except ImportError:
+    datasets = None
 from torch.utils.data import Dataset
 from transformers import DataCollatorWithPadding, PreTrainedTokenizer
 
-from arguments import DataArguments
+try:
+    from .arguments import DataArguments
+except ImportError:
+    try:
+        from supervised.arguments import DataArguments
+    except ImportError:
+        from arguments import DataArguments
 
 
 class TrainDatasetForEmbedding(Dataset):

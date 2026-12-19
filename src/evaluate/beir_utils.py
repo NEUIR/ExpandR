@@ -11,9 +11,12 @@ from beir.datasets.data_loader import GenericDataLoader
 from beir.retrieval.evaluation import EvaluateRetrieval
 from beir.retrieval.search.dense import DenseRetrievalExactSearch
 
-import dist_utils as dist_utils
-
-from evaluate.denseencodermodel import DenseEncoderModel
+try:
+    from evaluate import dist_utils
+    from evaluate.denseencodermodel import DenseEncoderModel
+except ImportError:
+    import dist_utils as dist_utils
+    from evaluate.denseencodermodel import DenseEncoderModel
 
 logger = logging.getLogger(__name__)
 

@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+message: "If you use this software or our checkpoints/datasets, please cite our EMNLP 2025 paper."
+type: software
+title: "ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance"
+repository-code: "https://github.com/NEUIR/ExpandR"
+url: "https://aclanthology.org/2025.emnlp-main.963/"
+authors:
+  - family-names: "Yao"
+    given-names: "Sijia"
+  - family-names: "Huang"
+    given-names: "Pengcheng"
+    orcid: "https://orcid.org/0009-0006-1236-5500"
+  - family-names: "Liu"
+    given-names: "Zhenghao"
+  - family-names: "Gu"
+    given-names: "Yu"
+  - family-names: "Yan"
+    given-names: "Yukun"
+  - family-names: "Yu"
+    given-names: "Shi"
+  - family-names: "Yu"
+    given-names: "Ge"
+identifiers:
+  - type: doi
+    value: "10.18653/v1/2025.emnlp-main.963"
+    description: "EMNLP 2025 Main Proceedings (Oral)"
+  - type: other
+    value: "arXiv:2502.17057"
+    description: "arXiv preprint (earlier versions v1/v2 titled LLM-QE)"
+keywords:
+  - dense retrieval
+  - query expansion
+  - large language models
+  - direct preference optimization
+  - BEIR
+  - information retrieval
+preferred-citation:
+  type: conference-paper
+  title: "ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance"
+  authors:
+    - family-names: "Yao"
+      given-names: "Sijia"
+    - family-names: "Huang"
+      given-names: "Pengcheng"
+      orcid: "https://orcid.org/0009-0006-1236-5500"
+    - family-names: "Liu"
+      given-names: "Zhenghao"
+    - family-names: "Gu"
+      given-names: "Yu"
+    - family-names: "Yan"
+      given-names: "Yukun"
+    - family-names: "Yu"
+      given-names: "Shi"
+    - family-names: "Yu"
+      given-names: "Ge"
+  collection-title: "Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing"
+  conference:
+    name: "EMNLP 2025"
+    city: "Suzhou"
+    country: "CN"
+  year: 2025
+  month: 11
+  start: 19036
+  end: 19054
+  publisher:
+    name: "Association for Computational Linguistics"
+  doi: "10.18653/v1/2025.emnlp-main.963"
+  url: "https://aclanthology.org/2025.emnlp-main.963/"

@@ -3,7 +3,12 @@ from typing import cast, List, Union, Tuple
 import numpy as np
 import torch
 from tqdm import tqdm
-from transformers import AutoModel, AutoTokenizer, AutoModelForSequenceClassification, is_torch_npu_available
+from transformers import AutoModel, AutoTokenizer, AutoModelForSequenceClassification
+try:
+    from transformers import is_torch_npu_available
+except ImportError:
+    def is_torch_npu_available() -> bool:
+        return False
 
 
 class FlagModel:
