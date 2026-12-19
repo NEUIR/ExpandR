@@ -41,5 +41,5 @@ for dataset in $DATASETS; do
         --output_dir "$OUTPUT_DIR_BASE/$dataset" \
         --per_gpu_batch_size "$batch_size" \
         --query_file_name "$QUERY_FILE_NAME" \
-        "${extra_args[@]}"
+        ${extra_args[@]+"${extra_args[@]}"}
 done
