@@ -2,8 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software or our checkpoints/datasets, please cite our EMNLP 2025 paper."
 type: software
 title: "ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance"
+license: MIT
 repository-code: "https://github.com/NEUIR/ExpandR"
-url: "https://aclanthology.org/2025.emnlp-main.963/"
+url: "https://passionate11.github.io/ExpandR-project-page/"
 authors:
   - family-names: "Yao"
     given-names: "Sijia"

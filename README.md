@@ -4,21 +4,19 @@
 <p align="center" dir="auto">
 
 [![EMNLP 2025](https://img.shields.io/badge/EMNLP%202025-Main%20(Oral)-4B44CE)](https://aclanthology.org/2025.emnlp-main.963/)
+[![Project Page](https://img.shields.io/badge/Project%20Page-ExpandR-2E7D32?logo=githubpages&logoColor=white)](https://passionate11.github.io/ExpandR-project-page/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb)
 [![DOI](https://img.shields.io/badge/DOI-10.18653%2Fv1%2F2025.emnlp--main.963-007EC6)](https://doi.org/10.18653/v1/2025.emnlp-main.963)
 [![arXiv](https://img.shields.io/badge/arXiv-2502.17057-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2502.17057)
-[![GitHub](https://img.shields.io/badge/GitHub-ExpandR-black?logo=github)](https://github.com/NEUIR/ExpandR)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 </p>
 <p align="center" dir="auto">
 
-[![HuggingFace Collection](https://img.shields.io/badge/HuggingFace-ExpandR--Collection-yellow?logo=huggingface)](https://huggingface.co/collections/chengpingan/expandr-6868f00180f9faf8926b89f8)
-[![ExpandR_LLM](https://img.shields.io/badge/HuggingFace-ExpandR__LLM-yellow?logo=huggingface)](https://huggingface.co/chengpingan/ExpandR_LLM)
-[![ExpandR_Retriever](https://img.shields.io/badge/HuggingFace-ExpandR__Retriever-orange?logo=huggingface)](https://huggingface.co/chengpingan/ExpandR_Retriever)
-[![HF Space](https://img.shields.io/badge/HuggingFace-Demo%20Space-blue?logo=huggingface)](https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval)
-
-</p>
-<p align="center" dir="auto">
-
+[![HuggingFace Collection](https://img.shields.io/badge/HuggingFace-Models%20%26%20Data-yellow?logo=huggingface)](https://huggingface.co/collections/chengpingan/expandr-6868f00180f9faf8926b89f8)
+[![ExpandR_LLM](https://img.shields.io/badge/Model-ExpandR__LLM-yellow?logo=huggingface)](https://huggingface.co/chengpingan/ExpandR_LLM)
+[![ExpandR_Retriever](https://img.shields.io/badge/Model-ExpandR__Retriever-orange?logo=huggingface)](https://huggingface.co/chengpingan/ExpandR_Retriever)
+[![HF Demo](https://img.shields.io/badge/HF%20Demo-Interactive%20Space-blue?logo=huggingface)](https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval)
 [![LLM Training Data](https://img.shields.io/badge/Dataset-LLM%20DPO%20Data-blue?logo=huggingface)](https://huggingface.co/datasets/chengpingan/ExpandR_llm_training_data)
 [![Retriever Training Data](https://img.shields.io/badge/Dataset-Retriever%20Data-green?logo=huggingface)](https://huggingface.co/datasets/chengpingan/ExpandR_retriever_training_data)
 
@@ -28,19 +26,63 @@
 <div align="center">
 <p align="center" dir="auto">
 
+• ⚡ [30-Second Quickstart](#-30-second-one-click-quickstart-no-gpu-required)
 • 📖 [Overview](#-overview)
 • 🤗 [Resources](#-resources)
-• ⚡ [30-Second Quickstart](#-30-second-zero-gpu-quickstart)
 • ⚙️ [Environment Setup](#%EF%B8%8F-environment-setup)
 • 🏋️‍♂️ [Training](#%EF%B8%8F%EF%B8%8F-training)
 • 📊 [Evaluation & BEIR-14 Audit](#-evaluation--beir-14-audit)
 • 📚 [Citation](#-citation)
+• 📄 [License](#-license)
 • ✉️ [Contact](#%EF%B8%8F-contact)
 
 </p>
 </div>
 
-> **Publication Note:** Accepted to **EMNLP 2025 Main Conference (Oral)** ([ACL Anthology](https://aclanthology.org/2025.emnlp-main.963/), DOI: [`10.18653/v1/2025.emnlp-main.963`](https://doi.org/10.18653/v1/2025.emnlp-main.963)). Earlier arXiv preprint versions ([`arXiv:2502.17057v1`](https://arxiv.org/abs/2502.17057v1) / `v2`) circulated under the title *"LLM-QE: Improving Query Expansion by Aligning Large Language Models with Ranking Preferences"*; the official camera-ready title is **ExpandR**.
+> **Publication Note:** Accepted to **EMNLP 2025 Main Conference (Oral)** ([ACL Anthology](https://aclanthology.org/2025.emnlp-main.963/), DOI: [`10.18653/v1/2025.emnlp-main.963`](https://doi.org/10.18653/v1/2025.emnlp-main.963), [Project Page](https://passionate11.github.io/ExpandR-project-page/)). Earlier arXiv preprint versions ([`arXiv:2502.17057v1`](https://arxiv.org/abs/2502.17057v1) / `v2`) circulated under the title *"LLM-QE: Improving Query Expansion by Aligning Large Language Models with Ranking Preferences"*; the official camera-ready title is **ExpandR**.
+
+## ⚡ 30-Second One-Click Quickstart (No GPU Required)
+
+Verify the ExpandR query-expansion prompt/post-processing, `(L2(q) + L2(d_pseudo)) * 0.5` embedding fusion on CPU FAISS, and EMNLP 2025 Table 2 / Table 6 / Table 8 BEIR-14 & Quora reference numbers in **under 30 seconds** with zero model downloads:
+
+### Option 1: One Click in Google Colab (Free CPU Runtime)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb)
+
+Open [`notebooks/ExpandR_Quickstart.ipynb`](notebooks/ExpandR_Quickstart.ipynb) in Colab and click **Runtime → Run all** to:
+1. Run the mock CPU end-to-end query-expansion fusion demo (`doc_ocean` promoted to **Rank #1** over raw query retrieval),
+2. Run the EMNLP 2025 Table 2 / 6 / 8 verifier and plot the **BEIR-14 gains vs. Quora failure boundary**, and
+3. Copy a ready-to-run GPU template for `chengpingan/ExpandR_LLM` and `chengpingan/ExpandR_Retriever`.
+
+### Option 2: 3-Line Local CPU Copy-Paste
+
+```bash
+git clone https://github.com/NEUIR/ExpandR.git && cd ExpandR
+pip install faiss-cpu numpy torch tqdm && pip install --no-deps -e src/beir
+python examples/quickstart_expand_and_retrieve.py --mock && python tests/audit_beir14_quora.py
+```
+
+Want the full zero-GPU unit test suite as well? Run `pip install -r requirements.txt && pytest -v tests/test_smoke_zero_gpu.py`.
+
+### Reproduction Recipes at a Glance
+
+| Track | Hardware | Core Assets / Entrypoint | What It Reproduces |
+| --- | --- | --- | --- |
+| **1. CPU Smoke Demo** | CPU only (`<30s`) | [Colab Notebook](https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb) or `examples/quickstart_expand_and_retrieve.py --mock` + `tests/audit_beir14_quora.py` | End-to-end `q2d` prompt/post-processing, `(L2(q) + L2(d_pseudo)) * 0.5` FAISS fusion, and EMNLP 2025 Table 2 / 6 / 8 & Quora boundary audit |
+| **2. Evaluate Pretrained Checkpoints on BEIR-14** | 1× GPU | `chengpingan/ExpandR_LLM` + `chengpingan/ExpandR_Retriever` → `scripts/merge_lora.sh` → `scripts/gen_eval_data.sh` → `scripts/eval_beir_15.sh` → `tests/audit_beir14_quora.py` | Official zero-shot BEIR-14 (`49.28` nDCG@10, `+10.89` vs. raw AnchorDR) and Quora raw-vs-expanded comparison |
+| **3. Full DPO + Retriever Joint Training** | Multi-GPU | Echo 800k split (`src/split.py`) or HF datasets (`ExpandR_retriever_training_data`, `ExpandR_llm_training_data`) → `scripts/supervised_train.sh` & `scripts/dpo_train.sh` | Full contrastive AnchorDR training + RRF-preference DPO alignment of Llama-3-8B-Instruct |
+
+<details>
+<summary>中文速览 &amp; 一键复现 / Chinese Quick Overview</summary>
+
+**ExpandR**（**EMNLP 2025 Main Oral**，[项目主页](https://passionate11.github.io/ExpandR-project-page/)，早期 arXiv 预印本名 `LLM-QE`，`arXiv:2502.17057`）提出了一种将大语言模型（LLM）查询扩写与稠密检索器（Dense Retriever）联合优化的框架：
+
+- **30 秒无 GPU 一键复现**：点击上方 **Open in Colab** 徽章直接运行 [`notebooks/ExpandR_Quickstart.ipynb`](notebooks/ExpandR_Quickstart.ipynb)，或本地复制上面 3 行 CPU 命令，即可完成 `q2d` 扩写融合（`0.5 * (L2(q) + L2(d_pseudo))`）演示与 EMNLP 2025 表 2 / 表 6 / 表 8 指标核验。
+- **核心方法**：利用 LLM 生成的伪文档扩写查询，对稠密检索器（AnchorDR）进行对比学习微调；同时融合“检索排序偏好奖励”与“自洽回答奖励”构造 RRF 偏好对，用 DPO 对齐查询扩写模型（Llama-3-8B-Instruct）。
+- **双环境分离建议**：LLM 生成/DPO 训练使用较新 `transformers>=4.40` + `vllm` / `trl` / `peft`（`requirements-llm.txt`）；AnchorDR 检索器依赖内置 `src/transformers`（`4.21.0.dev0`）中的 `FairseqT5Tokenizer`（`requirements-retriever.txt`），建议拆成两个独立环境。
+- **BEIR-14 收益与 Quora 边界**：联合训练在 14 个零样本 BEIR 基准均值上将 AnchorDR 从 `38.39` 提升至 `49.28`（`+10.89` nDCG@10）；同时我们在论文表 2、表 6 与表 8 中明确披露了重复问句检索任务 Quora 上的边界现象（联合训练 nDCG@10 `-4.15`、Recall@100 `+0.44`；冻结 AnchorDR 迁移较原始查询 `-17.1` 但较 Vanilla QE/HyDE 提升 `+3.2`），并在 `tests/audit_beir14_quora.py` 中提供自动汇总与对照审计脚本。
+
+</details>
 
 ## 📖 Overview
 
@@ -50,51 +92,21 @@ ExpandR prompts LLMs to generate query expansions (pseudo-documents) and uses th
 
 ![ExpandR Overview](assets/expandr.png)
 
-<details>
-<summary>中文简介 / Chinese Overview</summary>
-
-**ExpandR**（**EMNLP 2025 Main Oral**，早期 arXiv 预印本名 `LLM-QE`，`arXiv:2502.17057`）提出了一种将大语言模型（LLM）查询扩写与稠密检索器（Dense Retriever）联合优化的框架：
-
-- **联合优化**：一方面利用 LLM 生成的伪文档扩写查询，对稠密检索器（AnchorDR）进行对比学习微调；另一方面结合“检索排序偏好奖励”与“自洽回答奖励”构造 RRF 偏好对，通过 DPO 对齐查询扩写 LLM（Llama-3-8B-Instruct）。
-- **两套依赖环境分离**：LLM 生成/DPO 训练需要较新版本 `transformers>=4.40` + `vllm` / `trl` / `peft`（`requirements-llm.txt`），而 AnchorDR 检索器依赖内置 `src/transformers`（4.21.0.dev0）中的 `FairseqT5Tokenizer`（`requirements-retriever.txt`），建议拆分为两个独立环境。
-- **BEIR-14 与 Quora 评测口径**：联合训练在 14 个零样本 BEIR 基准均值上将 AnchorDR 从 `38.39` 提升至 `49.28`（+10.89 nDCG@10），同时我们在论文表 2、表 6 和表 8 中明确区分了重复问句检索任务 Quora 上的边界现象，并在 `tests/audit_beir14_quora.py` 中提供自动汇总与对照审计脚本。
-
-</details>
-
 ## 🤗 Resources
 
-All pretrained checkpoints, training datasets, and an interactive demo are hosted in the [🤗 ExpandR HuggingFace Collection](https://huggingface.co/collections/chengpingan/expandr-6868f00180f9faf8926b89f8):
+All pretrained checkpoints, training datasets, interactive demos, and documentation are publicly available in the [🤗 ExpandR HuggingFace Collection](https://huggingface.co/collections/chengpingan/expandr-6868f00180f9faf8926b89f8):
 
 | Resource | Description | Link |
 | --- | --- | --- |
+| **Project Page** | Interactive overview, results, and paper links | [🌐 ExpandR Project Page](https://passionate11.github.io/ExpandR-project-page/) |
+| **Colab Quickstart** | 30-second zero-GPU executable demo & BEIR-14/Quora chart | [🚀 Open in Colab](https://colab.research.google.com/github/NEUIR/ExpandR/blob/main/notebooks/ExpandR_Quickstart.ipynb) |
 | **ExpandR_LLM** | Query expansion LoRA adapter trained on Llama-3-8B-Instruct | [🤗 chengpingan/ExpandR_LLM](https://huggingface.co/chengpingan/ExpandR_LLM) |
 | **ExpandR_Retriever** | Jointly trained dense retriever based on AnchorDR | [🤗 chengpingan/ExpandR_Retriever](https://huggingface.co/chengpingan/ExpandR_Retriever) |
 | **LLM Training Data** | Preference pairs used for DPO alignment of the query expander | [🤗 chengpingan/ExpandR_llm_training_data](https://huggingface.co/datasets/chengpingan/ExpandR_llm_training_data) |
 | **Retriever Training Data** | Expanded queries and positive/negative passages for contrastive training | [🤗 chengpingan/ExpandR_retriever_training_data](https://huggingface.co/datasets/chengpingan/ExpandR_retriever_training_data) |
 | **Interactive Demo** | Live query expansion and dense retrieval Space | [🤗 HuggingFace Space](https://huggingface.co/spaces/chengpingan/query-expansion-for-dense-retrieval) |
 
-## ⚡ 30-Second Zero-GPU Quickstart
-
-Verify the repository, query-expansion prompt/post-processing, `(q_emb + d_emb) * 0.5` embedding fusion, CPU FAISS search, and BEIR-14/Quora audit on any CPU machine with zero model downloads:
-
-```bash
-git clone https://github.com/NEUIR/ExpandR.git
-cd ExpandR
-
-pip install -r requirements.txt
-pip install -e src/beir --no-deps
-
-# 1. Run mock CPU end-to-end query expansion + dense retrieval demo
-python examples/quickstart_expand_and_retrieve.py --mock
-
-# 2. Run zero-GPU smoke test suite
-pytest -v tests/test_smoke_zero_gpu.py
-
-# 3. Verify BEIR-14 aggregator & EMNLP 2025 Table 2 / 6 / 8 Quora audit
-python tests/audit_beir14_quora.py
-```
-
-To run the quickstart with the official HuggingFace checkpoints on GPU:
+To run the quickstart script directly with the official HuggingFace checkpoints on GPU:
 
 ```bash
 python examples/quickstart_expand_and_retrieve.py \
@@ -301,6 +313,10 @@ If you find this work useful, please cite our EMNLP 2025 paper (and see [`CITATI
     ISBN = "979-8-89176-332-6"
 }
 ```
+
+## 📄 License
+
+This repository is released under the [MIT License](LICENSE). Third-party vendored code in [`src/transformers/`](src/transformers/LICENSE) retains its original upstream **Apache-2.0** license notice.
 
 ## ✉️ Contact
 
